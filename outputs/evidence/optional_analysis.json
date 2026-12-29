@@ -1,0 +1,6 @@
+{
+  "shap": {
+    "status": "skipped",
+    "reason": "optional shap package not installed"
+  }
+}

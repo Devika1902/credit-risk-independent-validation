@@ -1,0 +1,40 @@
+check_id,dimension,passed,evidence
+COMP_loan_id,completeness,True,nulls=0
+COMP_origination_date,completeness,True,nulls=0
+COMP_segment,completeness,True,nulls=0
+COMP_annual_income,completeness,True,nulls=0
+COMP_debt_to_income,completeness,True,nulls=0
+COMP_utilisation,completeness,True,nulls=0
+COMP_delinquencies_12m,completeness,True,nulls=0
+COMP_months_on_book,completeness,True,nulls=0
+COMP_loan_to_income,completeness,True,nulls=0
+COMP_interest_rate,completeness,True,nulls=0
+COMP_unemployment,completeness,True,nulls=0
+COMP_gdp_growth,completeness,True,nulls=0
+COMP_export_demand,completeness,True,nulls=0
+COMP_supply_chain_stress,completeness,True,nulls=0
+COMP_sector_risk,completeness,True,nulls=0
+COMP_ead,completeness,True,nulls=0
+COMP_lgd,completeness,True,nulls=0
+COMP_default_12m,completeness,True,nulls=0
+COMP_split,completeness,True,nulls=0
+UNIQ_LOAN_ID,uniqueness,True,unique=120000 rows=120000
+VALID_SEGMENT,validity,True,"allowed=Retail,SME,Corporate"
+VALID_TARGET,validity,True,binary target
+VALID_SPLIT,validity,True,known split labels
+VALID_LGD,validity,True,"range=[0,1]"
+VALID_EAD,validity,True,strictly positive
+VALID_DTI,validity,True,"range=[0,1.8]"
+VALID_UTIL,validity,True,"range=[0,1]"
+VALID_RATE,validity,True,"range=[0,12]"
+VALID_DATE,validity,True,range=2017-2025
+CONSIST_SPLIT,consistency,True,date-derived assignment
+CONSIST_DEFAULT_RATE,consistency,True,rate=0.0316
+CONSIST_GRADE_INPUT,consistency,True,model input numeric/non-null
+CONSIST_NO_DUPLICATE_ROWS,consistency,True,duplicates=0
+CONSIST_POST_EVENT_EXCLUDED,consistency,True,outcome-adjacent field excluded from approved feature list
+ACCURACY_EAD_RECONCILE,accuracy,True,positive finite synthetic EAD allocations reconcile to €500m
+ACCURACY_LGD_RECONCILE,accuracy,True,LGD finite
+ACCURACY_TARGET_RECONCILE,accuracy,True,defaults do not exceed exposure count
+TIMELY_RANGE,timeliness,True,latest=2025-12-31
+TIMELY_NONEMPTY_SPLITS,timeliness,True,"{'development': 79897, 'out_of_time': 26786, 'validation': 13317}"

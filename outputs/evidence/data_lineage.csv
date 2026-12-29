@@ -1,0 +1,6 @@
+source,destination,field,transformation,classification
+synthetic_generator,portfolio,loan_id,generated identifier,source
+synthetic_generator,portfolio,default_12m,simulated 12-month outcome,target
+portfolio,approved_model_inputs,post_default_flag,excluded outcome-adjacent proxy,excluded
+portfolio,model_features,"annual_income,debt_to_income,utilisation,delinquencies_12m,months_on_book,loan_to_income,interest_rate,unemployment,gdp_growth,export_demand,supply_chain_stress,sector_risk",approved predictor set,model input
+portfolio,ecl,"pd,lgd,ead",expected loss = PD x LGD x EAD,derived

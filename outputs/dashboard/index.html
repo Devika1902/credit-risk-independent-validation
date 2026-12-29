@@ -1,0 +1,276 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Credit model validation dashboard</title><style>body{font:16px system-ui;max-width:1180px;margin:2rem auto;padding:0 1rem;color:#17233c;background:#f6f8fb}h1{color:#102d53}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem}.card,section{background:white;border:1px solid #dce4ef;border-radius:12px;padding:1rem;margin:1rem 0}.value{font-size:1.6rem;font-weight:700}.muted{color:#52657d;font-size:.9rem}table{border-collapse:collapse;width:100%;font-size:.92rem}td,th{border-bottom:1px solid #e4e9f0;text-align:left;padding:.55rem}.badge{font-weight:700;color:#9a3412}</style><h1>Independent credit risk validation</h1><p class="muted">Synthetic demonstration · seed 20261229 · 120,000 records · REJECT / RESTRICT PENDING REMEDIATION</p><div class="grid"><div class="card">OOT reference AUC<div class="value">0.650</div></div><div class="card">OOT observed / mean PD<div class="value">3.91% / 3.23%</div></div><div class="card">Simplified OOT ECL gap<div class="value">€193,663</div></div><div class="card">Injected failures detected<div class="value">12 / 12</div><span class="muted">Negative-control FPR 0.0%</span></div></div><section><h2>Out-of-time model comparison</h2><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>model</th>
+      <th>n</th>
+      <th>observed_rate</th>
+      <th>mean_pd</th>
+      <th>auc</th>
+      <th>gini</th>
+      <th>ks</th>
+      <th>brier</th>
+      <th>ecl_predicted</th>
+      <th>ecl_realised_proxy</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>logistic_regression</td>
+      <td>26786</td>
+      <td>{x:.4f}</td>
+      <td>{x:.4f}</td>
+      <td>{x:.4f}</td>
+      <td>{x:.4f}</td>
+      <td>{x:.4f}</td>
+      <td>{x:.4f}</td>
+      <td>{x:.4f}</td>
+      <td>{x:.4f}</td>
+    </tr>
+    <tr>
+      <td>random_forest</td>
+      <td>26786</td>
+      <td>{x:.4f}</td>
+      <td>{x:.4f}</td>
+      <td>{x:.4f}</td>
+      <td>{x:.4f}</td>
+      <td>{x:.4f}</td>
+      <td>{x:.4f}</td>
+      <td>{x:.4f}</td>
+      <td>{x:.4f}</td>
+    </tr>
+  </tbody>
+</table></section><section><h2>Segment backtest</h2><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>segment</th>
+      <th>n</th>
+      <th>observed_rate</th>
+      <th>mean_pd</th>
+      <th>underprediction_pp</th>
+      <th>auc</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Corporate</td>
+      <td>3266</td>
+      <td>{x:.4f}</td>
+      <td>{x:.4f}</td>
+      <td>{x:.4f}</td>
+      <td>{x:.4f}</td>
+    </tr>
+    <tr>
+      <td>Retail</td>
+      <td>15606</td>
+      <td>{x:.4f}</td>
+      <td>{x:.4f}</td>
+      <td>{x:.4f}</td>
+      <td>{x:.4f}</td>
+    </tr>
+    <tr>
+      <td>SME</td>
+      <td>7914</td>
+      <td>{x:.4f}</td>
+      <td>{x:.4f}</td>
+      <td>{x:.4f}</td>
+      <td>{x:.4f}</td>
+    </tr>
+  </tbody>
+</table></section><section><h2>Failure register</h2><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>finding_id</th>
+      <th>injected_weakness</th>
+      <th>detected</th>
+      <th>severity</th>
+      <th>recommended_action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>F01</td>
+      <td>Target leakage</td>
+      <td>True</td>
+      <td>High</td>
+      <td>Remove post-outcome field; enforce as-of date allowlist.</td>
+    </tr>
+    <tr>
+      <td>F02</td>
+      <td>Underestimated default probability</td>
+      <td>True</td>
+      <td>High</td>
+      <td>Recalibrate on approved recent sample; add monitoring and use limits.</td>
+    </tr>
+    <tr>
+      <td>F03</td>
+      <td>Population drift</td>
+      <td>True</td>
+      <td>Moderate</td>
+      <td>Investigate cohort change; restrict use or recalibrate after representativeness review.</td>
+    </tr>
+    <tr>
+      <td>F04</td>
+      <td>Overfitting</td>
+      <td>True</td>
+      <td>Moderate</td>
+      <td>Simplify/tune using nested temporal validation; retain untouched OOT test.</td>
+    </tr>
+    <tr>
+      <td>F05</td>
+      <td>Missing economic risk factors</td>
+      <td>True</td>
+      <td>Moderate</td>
+      <td>Add justified macro factors and stress overlays with governance.</td>
+    </tr>
+    <tr>
+      <td>F06</td>
+      <td>Segment-level deterioration</td>
+      <td>True</td>
+      <td>High</td>
+      <td>Segment-specific investigation, limits, and approved recalibration.</td>
+    </tr>
+    <tr>
+      <td>F07</td>
+      <td>Incorrect coefficient implementation</td>
+      <td>True</td>
+      <td>High</td>
+      <td>Correct production mapping; compare implementation to frozen artifact.</td>
+    </tr>
+    <tr>
+      <td>F08</td>
+      <td>Unstable model parameters</td>
+      <td>True</td>
+      <td>Moderate</td>
+      <td>Stabilise features/regularisation; assess parameter uncertainty.</td>
+    </tr>
+    <tr>
+      <td>F09</td>
+      <td>Outdated training population</td>
+      <td>True</td>
+      <td>Moderate</td>
+      <td>Refresh training window after representativeness and governance review.</td>
+    </tr>
+    <tr>
+      <td>F10</td>
+      <td>Excessive feature dependence</td>
+      <td>True</td>
+      <td>Moderate</td>
+      <td>Constrain reliance; investigate proxy effects and cap sensitivity.</td>
+    </tr>
+    <tr>
+      <td>F11</td>
+      <td>Incorrect missing-value treatment</td>
+      <td>True</td>
+      <td>High</td>
+      <td>Align production missing-value handling and reject unexplained shifts.</td>
+    </tr>
+    <tr>
+      <td>F12</td>
+      <td>Inconsistent risk grade assignment</td>
+      <td>True</td>
+      <td>High</td>
+      <td>Use one versioned grade function and reconcile borrower-level outputs.</td>
+    </tr>
+  </tbody>
+</table></section><section><h2>Stress scenarios</h2><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>scenario</th>
+      <th>shocks</th>
+      <th>rows</th>
+      <th>mean_pd_base</th>
+      <th>mean_pd_stressed</th>
+      <th>relative_pd_change_pct</th>
+      <th>portfolio_ecl_base_eur</th>
+      <th>portfolio_ecl_stressed_eur</th>
+      <th>incremental_ecl_eur</th>
+      <th>interpretation</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>unemployment_shock</td>
+      <td>{'unemployment': 3.0}</td>
+      <td>26786</td>
+      <td>{x:.4f}</td>
+      <td>{x:.4f}</td>
+      <td>{x:.4f}</td>
+      <td>{x:.4f}</td>
+      <td>{x:.4f}</td>
+      <td>{x:.4f}</td>
+      <td>conditional model sensitivity; not a forecast or capital requirement</td>
+    </tr>
+    <tr>
+      <td>rate_shock</td>
+      <td>{'interest_rate': 2.5}</td>
+      <td>26786</td>
+      <td>{x:.4f}</td>
+      <td>{x:.4f}</td>
+      <td>{x:.4f}</td>
+      <td>{x:.4f}</td>
+      <td>{x:.4f}</td>
+      <td>{x:.4f}</td>
+      <td>conditional model sensitivity; not a forecast or capital requirement</td>
+    </tr>
+    <tr>
+      <td>gdp_contraction</td>
+      <td>{'gdp_growth': -3.0}</td>
+      <td>26786</td>
+      <td>{x:.4f}</td>
+      <td>{x:.4f}</td>
+      <td>{x:.4f}</td>
+      <td>{x:.4f}</td>
+      <td>{x:.4f}</td>
+      <td>{x:.4f}</td>
+      <td>conditional model sensitivity; not a forecast or capital requirement</td>
+    </tr>
+    <tr>
+      <td>export_demand_decline</td>
+      <td>{'export_demand': -0.2}</td>
+      <td>26786</td>
+      <td>{x:.4f}</td>
+      <td>{x:.4f}</td>
+      <td>{x:.4f}</td>
+      <td>{x:.4f}</td>
+      <td>{x:.4f}</td>
+      <td>{x:.4f}</td>
+      <td>conditional model sensitivity; not a forecast or capital requirement</td>
+    </tr>
+    <tr>
+      <td>supply_chain_disruption</td>
+      <td>{'supply_chain_stress': 0.35}</td>
+      <td>26786</td>
+      <td>{x:.4f}</td>
+      <td>{x:.4f}</td>
+      <td>{x:.4f}</td>
+      <td>{x:.4f}</td>
+      <td>{x:.4f}</td>
+      <td>{x:.4f}</td>
+      <td>conditional model sensitivity; not a forecast or capital requirement</td>
+    </tr>
+    <tr>
+      <td>sector_deterioration</td>
+      <td>{'sector_risk': 0.2}</td>
+      <td>26786</td>
+      <td>{x:.4f}</td>
+      <td>{x:.4f}</td>
+      <td>{x:.4f}</td>
+      <td>{x:.4f}</td>
+      <td>{x:.4f}</td>
+      <td>{x:.4f}</td>
+      <td>conditional model sensitivity; not a forecast or capital requirement</td>
+    </tr>
+    <tr>
+      <td>combined_adverse</td>
+      <td>{'unemployment': 3.0, 'interest_rate': 2.5, 'gdp_growth': -3.0, 'export_demand': -0.2, 'supply_chain_stress': 0.35, 'sector_risk': 0.2}</td>
+      <td>26786</td>
+      <td>{x:.4f}</td>
+      <td>{x:.4f}</td>
+      <td>{x:.4f}</td>
+      <td>{x:.4f}</td>
+      <td>{x:.4f}</td>
+      <td>{x:.4f}</td>
+      <td>conditional model sensitivity; not a forecast or capital requirement</td>
+    </tr>
+  </tbody>
+</table></section><p class="muted">Illustrative only. Synthetic data, simplified undiscounted PD×LGD×EAD proxy, not a forecast or regulatory/accounting result. See the accompanying validation report and methodology assessment.</p></html>

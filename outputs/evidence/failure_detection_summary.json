@@ -1,0 +1,12 @@
+{
+  "injected_failures":12,
+  "detected":12,
+  "detection_rate":1.0,
+  "negative_controls":12,
+  "false_positives":0,
+  "false_positive_rate":0.0,
+  "undetected":[
+
+  ],
+  "interpretation":"Scenario-harness rates measure only the seeded controls defined here; they do not estimate operational sensitivity\/specificity."
+}

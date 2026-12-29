@@ -1,0 +1,24 @@
+{
+  "development_rows": 79897,
+  "models": [
+    "logistic_regression",
+    "random_forest"
+  ],
+  "frozen_reference": "logistic_regression",
+  "features": [
+    "annual_income",
+    "debt_to_income",
+    "utilisation",
+    "delinquencies_12m",
+    "months_on_book",
+    "loan_to_income",
+    "interest_rate",
+    "unemployment",
+    "gdp_growth",
+    "export_demand",
+    "supply_chain_stress",
+    "sector_risk"
+  ],
+  "split_rule": "development <= 2022; validation=2023; out_of_time >= 2024",
+  "lgd_ead": "row-level synthetic LGD and EAD; ECL=PD*LGD*EAD (undiscounted illustration)"
+}

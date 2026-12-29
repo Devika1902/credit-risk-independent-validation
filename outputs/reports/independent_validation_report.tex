@@ -1,0 +1,20 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage{booktabs,hyperref,xcolor}
+\title{Independent Credit Risk Model Validation}
+\author{Synthetic validation research project}
+\date{Seed 20261229 -- generated reproducibly}
+\begin{document}\maketitle
+\section*{Executive conclusion}
+\textbf{REJECT / RESTRICT PENDING REMEDIATION} for this synthetic demonstration only. The frozen logistic reference achieved OOT ROC-AUC 0.650, Gini 0.299, KS 0.213, and Brier score 0.0371. Observed default rate was 3.91%, compared with mean PD 3.23%.
+\section*{Portfolio impact}
+The synthetic portfolio contains 120,000 records and €500,000,000 EAD. The simplified OOT predicted ECL proxy is €1,236,073; the realised proxy is €1,429,735; their difference (realised minus predicted) is €193,663. This is not IFRS 9 ECL or regulatory capital.
+\section*{Independent failure experiments}
+The framework detected 12 of 12 seeded failure scenarios. 0 of 12 seeded negative controls triggered. These scenario-harness outcomes do not estimate operational sensitivity or specificity.
+\section*{Data and controls}
+The dataset is deterministic and synthetic. It has a development vintage through 2022, validation vintage 2023, and OOT vintages 2024--2025. All 39 automated data quality checks passed. Model families, diagnostic tables, stress results, remediation evidence, and a SHA-256 manifest are provided in the accompanying evidence directory.
+\section*{Regulatory boundary}
+Selected Basel, CRR, and EBA references concern prudential IRB validation. IFRS 9 impairment is separate. The project ECL calculation is an undiscounted PD $\times$ LGD $\times$ EAD proxy, not an accounting allowance.
+\section*{Limitations}
+All data and fault scenarios are generated for education. Results do not evidence any real bank portfolio and are not an approval, legal opinion, or production-ready credit model.
+\end{document}
